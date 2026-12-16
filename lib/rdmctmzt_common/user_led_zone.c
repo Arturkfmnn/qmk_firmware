@@ -90,14 +90,17 @@ static void zone_effect_spectrum(led_zone_t *zone) {
     led_zone_set_color(zone, rgb.r, rgb.g, rgb.b);
 }
 
-static void zone_effect_wave(led_zone_t *zone) {
+static void zone_effect_wave(led_zone_t *zone, uint8_t mode) {
     if (!(*zone->on_off)) {
         led_zone_set_color(zone, 0, 0, 0);
         return;
     }
     uint8_t spd = (*zone->speed + 1) * 10;
     for (uint8_t i = 0; i < zone->led_count; i++) {
-        uint8_t off    = (zone->_step * spd / 10 + i * LED_ZONE_WAVE_PHASE_STEP) % 128;
+        uint8_t phase_step = mode == LED_ZONE_MODE_WAVE1 ? 16 : mode == LED_ZONE_MODE_WAVE2 ? 24 : LED_ZONE_WAVE_PHASE_STEP;
+        uint8_t phase = zone->_step * spd / 10;
+        if (mode == LED_ZONE_MODE_FIXED_WAVE) phase = 0;
+        uint8_t off    = (phase + i * phase_step) % 128;
         uint8_t scaled = (Led_Wave_Pwm_Tab[off] * (*zone->brightness)) / 255;
         HSV     hsv    = {*zone->hue, *zone->saturation, scaled};
         RGB     rgb    = hsv_to_rgb(hsv);
@@ -138,7 +141,7 @@ void led_zone_update(led_zone_t *zone) {
         case LED_ZONE_MODE_WAVE1:
         case LED_ZONE_MODE_WAVE2:
         case LED_ZONE_MODE_FIXED_WAVE:
-            zone_effect_wave(zone);
+            zone_effect_wave(zone, *zone->mode);
             break;
         case LED_ZONE_MODE_WAVE_RGB:
             zone_effect_wave_rgb(zone);

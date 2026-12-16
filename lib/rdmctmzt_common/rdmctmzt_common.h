@@ -100,9 +100,18 @@ enum Custom_Keycodes {
     LOGO_SPI,  // Increase Logo LED effect speed
     LOGO_SPD,  // Decrease Logo LED effect speed
 #endif
+#if defined(RGB_TOGGLE_BEFORE_SIDE)
+    QMK_RGB_TOGGLE = USER_DEFINE_KEY + 26,
+    SIDE_TOG = QMK_RGB_TOGGLE + 1,  // Toggle Side LED on/off
+#elif SIDE_LED_ENABLE
+    SIDE_TOG,
+#endif
 #if SIDE_LED_ENABLE
-    SIDE_TOG,  // Toggle Side LED on/off
+#if defined(RGB_TOGGLE_BEFORE_SIDE)
+    SIDE_MOD,
+#else
     SIDE_MOD,  // Cycle Side LED mode forward
+#endif
     SIDE_RMOD, // Cycle Side LED mode reverse
     SIDE_HUI,  // Increase Side LED hue
     SIDE_HUD,  // Decrease Side LED hue
@@ -113,7 +122,9 @@ enum Custom_Keycodes {
     SIDE_SPI,  // Increase Side LED effect speed
     SIDE_SPD,  // Decrease Side LED effect speed
 #endif
-    QMK_RGB_TOGGLE, // Toggle the main, logo and side LEDs together
+#if !defined(RGB_TOGGLE_BEFORE_SIDE)
+    QMK_RGB_TOGGLE,
+#endif
 };
 
 enum Custom_KeyModes { QMK_BLE_MODE = 0, QMK_2P4G_MODE, QMK_USB_MODE };

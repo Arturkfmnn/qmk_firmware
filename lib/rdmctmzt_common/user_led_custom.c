@@ -188,9 +188,7 @@ void rgb_matrix_driver_flush(void) {
 void rgb_matrix_driver_set_color(int index, uint8_t r, uint8_t g, uint8_t b) {
     uint8_t *buf;
 
-    if (index == (RGB_MATRIX_LED_COUNT - 1)) {
-        Led_Flash_Busy = false;
-    } else if (index == 0) {
+    if (index == 0) {
         Led_Flash_Busy = true;
     }
 

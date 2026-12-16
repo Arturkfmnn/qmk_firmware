@@ -175,7 +175,7 @@
 							"content": ["id_side_effect_speed", 0, 7]
 						},
 						{
-							"showIf": "{id_side_effect} != 0 && {id_side_effect} != 5 && {id_side_effect} != 6 && {id_side_effect} != 8",
+							"showIf": "{id_side_effect} != 0",
 							"label": "Color",
 							"type": "color",
 							"content": ["id_side_color", 0, 8]
@@ -194,7 +194,7 @@
 		{"name": "BAT",      "title": "Show battery status",                     "shortName": "QK_BAT"},
 		{"name": "WLO",      "title": "Toggle Windows key lock",                 "shortName": "QK_WLO"},
 		{"name": "SIX_N",    "title": "Toggle 6KRO/NKRO",                        "shortName": "SIX_N"},
-		{"name": "TEST",     "title": "Cycle LED test colors",                   "shortName": "TEST_CL"},
+		{"name": "TEST",     "title": "Enter LED test mode; press Space to advance colors", "shortName": "TEST_CL"},
 		{"name": "Reserved 9","title": "Reserved",                               "shortName": "RSVD9"},
 		{"name": "Reserved 10","title": "Reserved",                              "shortName": "RSVD10"},
 		{"name": "Reserved 11","title": "Reserved",                              "shortName": "RSVD11"},
@@ -212,6 +212,7 @@
 		{"name": "Logo Val-","title": "Decrease logo brightness",                "shortName": "LG_VAD"},
 		{"name": "Logo Spd+","title": "Increase logo effect speed",              "shortName": "LG_SPI"},
 		{"name": "Logo Spd-","title": "Decrease logo effect speed",              "shortName": "LG_SPD"},
+		{"name": "All RGB",  "title": "Toggle all lighting zones",               "shortName": "RGB_RTOG"},
 		{"name": "Side On",  "title": "Toggle underglow",                        "shortName": "SI_TOG"},
 		{"name": "Side +",   "title": "Next underglow effect",                   "shortName": "SI_MOD"},
 		{"name": "Side -",   "title": "Previous underglow effect",               "shortName": "SI_RMOD"},
@@ -222,8 +223,7 @@
 		{"name": "Side Val+","title": "Increase underglow brightness",           "shortName": "SI_VAI"},
 		{"name": "Side Val-","title": "Decrease underglow brightness",           "shortName": "SI_VAD"},
 		{"name": "Side Spd+","title": "Increase underglow effect speed",         "shortName": "SI_SPI"},
-		{"name": "Side Spd-","title": "Decrease underglow effect speed",         "shortName": "SI_SPD"},
-		{"name": "All RGB",  "title": "Toggle all lighting zones",               "shortName": "RGB_RTOG"}
+		{"name": "Side Spd-","title": "Decrease underglow effect speed",         "shortName": "SI_SPD"}
 	],
 	"matrix": { "rows": 6, "cols": 16 },
 	"layouts": {
