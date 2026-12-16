@@ -54,7 +54,7 @@
 /* Ensure we jump to bootloader if the RESET keycode was pressed */
 #define EARLY_INIT_PERFORM_BOOTLOADER_JUMP TRUE
 
-#define DEBOUNCE 2
+#define DEBOUNCE 5
 
 #ifndef NOP_FUDGE
 #define NOP_FUDGE 0.4
@@ -75,7 +75,6 @@
 #define RGB_MATRIX_KEYRELEASES
 #define RGB_MATRIX_FRAMEBUFFER_EFFECTS
 #define RGB_DISABLE_AFTER_TIMEOUT 0
-#define RGB_MATRIX_LED_FLUSH_LIMIT 16
 #define RGB_MATRIX_MAXIMUM_BRIGHTNESS 180
 #define RGB_MATRIX_SLEEP
 
@@ -86,9 +85,16 @@
 #define USER_BLE3_NAME "Galaxy68-3"
 
 /* LED Index Definitions required by lib/rdmctmzt_common/keyboard_common.h */
-#define LOGO_LED_ENABLE 1       // Enable Logo LED functionality
-#define LED_LOGO_INDEX 68       // Logo LED starting index (68-99 are logo/bottom LEDs)
-#define LOGO_LED_COUNT 32       // Number of logo/bottom LEDs
+#define LOGO_LED_ENABLE 1
+#define LED_LOGO_INDEX 97
+#define LOGO_LED_COUNT 9
+#define LOGO_LED_INDEX_MAP {97, 98, 99, 100, 68, 69, 70, 71, 72}
+
+#define SIDE_LED_ENABLE 1
+#define LED_SIDE_INDEX 73
+#define SIDE_LED_COUNT 24
+
+#define VIA_FIRMWARE_VERSION 0x00000001
 #define LED_CONNECTION_INDEX 67 // Connection type indicator (BLE/2.4G/USB)
 #define LED_CAP_INDEX 32        // Caps Lock indicator
 #define LED_WIN_L_INDEX 45      // Win Lock indicator
@@ -98,4 +104,3 @@
 #define LED_BLE_3_INDEX 19      // BLE 3 indicator
 #define LED_2P4G_INDEX 20       // 2.4G indicator
 #define LED_USB_INDEX 21        // USB indicator
-

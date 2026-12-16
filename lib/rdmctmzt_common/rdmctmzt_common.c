@@ -590,6 +590,24 @@ void Init_Keyboard_Infomation(void) {
         }
         // Hue, Saturation, Brightness can be any value 0-255
 #endif
+#if SIDE_LED_ENABLE
+        // Initialize newly added or invalid side-light settings.
+        if (Keyboard_Info.Side_On_Off > 1) {
+            Keyboard_Info.Side_On_Off     = 1;
+            Keyboard_Info.Side_Mode       = SIDE_MODE_LIGHT;
+            Keyboard_Info.Side_Hue        = 191;
+            Keyboard_Info.Side_Saturation = 239;
+            Keyboard_Info.Side_Brightness = 180;
+            Keyboard_Info.Side_Speed      = 2;
+        } else {
+            if (Keyboard_Info.Side_Mode > 9) {
+                Keyboard_Info.Side_Mode = SIDE_MODE_LIGHT;
+            }
+            if (Keyboard_Info.Side_Speed > 4) {
+                Keyboard_Info.Side_Speed = 2;
+            }
+        }
+#endif
     }
 
 #if HAS_MODE_SWITCH

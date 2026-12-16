@@ -20,13 +20,20 @@
 
 #if LOGO_LED_ENABLE || SIDE_LED_ENABLE
 
+#define LED_ZONE_WAVE_PHASE_STEP 8
+#define LED_ZONE_WAVE_RGB_PHASE_STEP 12
+
 // ============================================================================
 // Helpers
 // ============================================================================
 
+static uint8_t led_zone_index(const led_zone_t *zone, uint8_t offset) {
+    return zone->led_indices ? zone->led_indices[offset] : zone->led_start + offset;
+}
+
 void led_zone_set_color(led_zone_t *zone, uint8_t r, uint8_t g, uint8_t b) {
     for (uint8_t i = 0; i < zone->led_count; i++) {
-        rgb_matrix_driver_set_color(zone->led_start + i, r, g, b);
+        rgb_matrix_driver_set_color(led_zone_index(zone, i), r, g, b);
     }
 }
 
@@ -90,11 +97,11 @@ static void zone_effect_wave(led_zone_t *zone) {
     }
     uint8_t spd = (*zone->speed + 1) * 10;
     for (uint8_t i = 0; i < zone->led_count; i++) {
-        uint8_t off    = (zone->_step * spd / 10 + i * 25) % 128;
+        uint8_t off    = (zone->_step * spd / 10 + i * LED_ZONE_WAVE_PHASE_STEP) % 128;
         uint8_t scaled = (Led_Wave_Pwm_Tab[off] * (*zone->brightness)) / 255;
         HSV     hsv    = {*zone->hue, *zone->saturation, scaled};
         RGB     rgb    = hsv_to_rgb(hsv);
-        rgb_matrix_driver_set_color(zone->led_start + i, rgb.r, rgb.g, rgb.b);
+        rgb_matrix_driver_set_color(led_zone_index(zone, i), rgb.r, rgb.g, rgb.b);
     }
 }
 
@@ -105,12 +112,12 @@ static void zone_effect_wave_rgb(led_zone_t *zone) {
     }
     uint8_t spd = (*zone->speed + 1) * 10;
     for (uint8_t i = 0; i < zone->led_count; i++) {
-        uint8_t off    = (zone->_step * spd / 10 + i * 25) % 128;
+        uint8_t off    = (zone->_step * spd / 10 + i * LED_ZONE_WAVE_PHASE_STEP) % 128;
         uint8_t scaled = (Led_Wave_Pwm_Tab[off] * (*zone->brightness)) / 255;
-        uint8_t hue    = (zone->_step * spd / 10 + i * 50) % 256;
+        uint8_t hue    = (zone->_step * spd / 10 + i * LED_ZONE_WAVE_RGB_PHASE_STEP) % 256;
         HSV     hsv    = {hue, *zone->saturation, scaled};
         RGB     rgb    = hsv_to_rgb(hsv);
-        rgb_matrix_driver_set_color(zone->led_start + i, rgb.r, rgb.g, rgb.b);
+        rgb_matrix_driver_set_color(led_zone_index(zone, i), rgb.r, rgb.g, rgb.b);
     }
 }
 

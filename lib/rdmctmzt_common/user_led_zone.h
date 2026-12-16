@@ -44,6 +44,7 @@ typedef struct {
     uint8_t *speed;        // effect speed (0-4)
     uint8_t  led_start;    // first LED index in the RGB matrix
     uint8_t  led_count;    // number of LEDs in this zone
+    const uint8_t *led_indices; // optional explicit indices for non-contiguous zones
     uint8_t  via_channel;  // VIA channel ID for this zone
     uint16_t keycode_base; // TOG keycode; MOD/RMOD/HUI/.../SPD follow consecutively
     uint16_t _timer;       // animation timer (internal)

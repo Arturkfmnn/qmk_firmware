@@ -33,7 +33,6 @@ BLUETOOTH_CUSTOM = yes
 # Silence header-guard mismatch warnings from upstream CMSIS headers (not editable here).
 # Treat header-guard warning as non-fatal so it doesn't stop the build.
 
-ENCODER_MAP_ENABLE = yes
 DEBOUNCE_TYPE = asym_eager_defer_pk
 
 # RGB Matrix is configured in keyboard.json with custom driver
@@ -53,6 +52,7 @@ SRC += rdmctmzt_common.c \
 	user_led_custom.c \
 	user_led_zone.c \
 	user_logo_led.c \
+	user_side_led.c \
 	user_spi.c \
 	user_system.c
 

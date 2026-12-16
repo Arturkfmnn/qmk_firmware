@@ -2,7 +2,7 @@
 	"name": "Epomaker Galaxy68",
 	"vendorId": "0x36B0",
 	"productId": "0x306A",
-	"keycodes": ["qmk_lighting"],
+	"keycodes": ["qmk_rgb_matrix_keycodes"],
 	"menus":
 	[
 		{
@@ -41,9 +41,9 @@
 								[ "cycle_all", 12 ],
 								[ "cycle_left_right", 13 ],
 								[ "cycle_up_down", 14 ],
-								[ "cycle_out_in", 15 ],
-								[ "cycle_out_in_dual", 16 ],
-								[ "rainbow_moving_chevron", 17 ],
+								[ "rainbow_moving_chevron", 15 ],
+								[ "cycle_out_in", 16 ],
+								[ "cycle_out_in_dual", 17 ],
 								[ "cycle_pinwheel", 18 ],
 								[ "cycle_spiral", 19 ],
 								[ "dual_beacon", 20 ],
@@ -55,23 +55,28 @@
 								[ "hue_breathing", 26 ],
 								[ "hue_pendulum", 27 ],
 								[ "hue_wave", 28 ],
-								[ "pixel_flow", 29 ],
-								[ "digital_rain", 30 ],
-								[ "solid_reactive", 31 ],
-								[ "solid_reactive_wide", 32 ],
-								[ "solid_reactive_multiwide", 33 ],
-								[ "solid_reactive_cross", 34 ],
-								[ "solid_reactive_multicross", 35 ],
-								[ "solid_reactive_nexus", 36 ],
-								[ "solid_reactive_multinexus", 37 ],
-								[ "splash", 38 ],
-								[ "multisplash", 39 ],
-								[ "solid_splash", 40 ],
-								[ "solid_multisplash", 41 ],
-								[ "starlight", 42 ],
-								[ "starlight_dual_hue", 43 ],
-								[ "starlight_dual_sat", 44 ],
-								[ "riverflow", 45 ]
+								[ "pixel_rain", 29 ],
+								[ "pixel_flow", 30 ],
+								[ "pixel_fractal", 31 ],
+								[ "typing_heatmap", 32 ],
+								[ "digital_rain", 33 ],
+								[ "solid_reactive_simple", 34 ],
+								[ "solid_reactive", 35 ],
+								[ "solid_reactive_wide", 36 ],
+								[ "solid_reactive_multiwide", 37 ],
+								[ "solid_reactive_cross", 38 ],
+								[ "solid_reactive_multicross", 39 ],
+								[ "solid_reactive_nexus", 40 ],
+								[ "solid_reactive_multinexus", 41 ],
+								[ "splash", 42 ],
+								[ "multisplash", 43 ],
+								[ "solid_splash", 44 ],
+								[ "solid_multisplash", 45 ],
+								[ "starlight_smooth", 46 ],
+								[ "starlight", 47 ],
+								[ "starlight_dual_sat", 48 ],
+								[ "starlight_dual_hue", 49 ],
+								[ "riverflow", 50 ]
 							]
 						},
 						{
@@ -82,7 +87,7 @@
 							"content": ["id_qmk_rgb_matrix_effect_speed", 3, 3]
 						},
 						{
-							"showIf": "{id_qmk_rgb_matrix_effect} != 0 && {id_qmk_rgb_matrix_effect} != 24 && {id_qmk_rgb_matrix_effect} != 28 && {id_qmk_rgb_matrix_effect} != 29 && {id_qmk_rgb_matrix_effect} != 32",
+							"showIf": "{id_qmk_rgb_matrix_effect} != 0 && {id_qmk_rgb_matrix_effect} != 24 && {id_qmk_rgb_matrix_effect} != 28 && {id_qmk_rgb_matrix_effect} != 29 && {id_qmk_rgb_matrix_effect} != 33",
 							"label": "Color",
 							"type": "color",
 							"content": ["id_qmk_rgb_matrix_color", 3, 4]
@@ -98,12 +103,12 @@
 							"label": "Brightness",
 							"type": "range",
 							"options": [0, 255],
-							"content": ["id_logo_brightness", 1, 1]
+							"content": ["id_logo_brightness", 0, 1]
 						},
 						{
 							"label": "Effect",
 							"type": "dropdown",
-							"content": ["id_logo_effect", 1, 2],
+							"content": ["id_logo_effect", 0, 2],
 							"options":
 							[
 								["Off", 0],
@@ -123,13 +128,57 @@
 							"label": "Effect Speed",
 							"type": "range",
 							"options": [0, 4],
-							"content": ["id_logo_effect_speed", 1, 3]
+							"content": ["id_logo_effect_speed", 0, 3]
 						},
 						{
 							"showIf": "{id_logo_effect} != 0 && {id_logo_effect} != 5 && {id_logo_effect} != 6 && {id_logo_effect} != 8",
 							"label": "Color",
 							"type": "color",
-							"content": ["id_logo_color", 1, 4]
+							"content": ["id_logo_color", 0, 4]
+						}
+					]
+				},
+				{
+					"label": "Underglow",
+					"content":
+					[
+						{
+							"showIf": "{id_side_effect} != 0",
+							"label": "Brightness",
+							"type": "range",
+							"options": [0, 255],
+							"content": ["id_side_brightness", 0, 5]
+						},
+						{
+							"label": "Effect",
+							"type": "dropdown",
+							"content": ["id_side_effect", 0, 6],
+							"options":
+							[
+								["Off", 0],
+								["Wave", 1],
+								["Wave 1", 2],
+								["Wave 2", 3],
+								["Fixed Wave", 4],
+								["Wave RGB", 5],
+								["Spectrum", 6],
+								["Breathe", 7],
+								["Breathe RGB", 8],
+								["Light", 9]
+							]
+						},
+						{
+							"showIf": "{id_side_effect} != 0",
+							"label": "Effect Speed",
+							"type": "range",
+							"options": [0, 4],
+							"content": ["id_side_effect_speed", 0, 7]
+						},
+						{
+							"showIf": "{id_side_effect} != 0 && {id_side_effect} != 5 && {id_side_effect} != 6 && {id_side_effect} != 8",
+							"label": "Color",
+							"type": "color",
+							"content": ["id_side_color", 0, 8]
 						}
 					]
 				}
@@ -137,30 +186,44 @@
 		}
 	],
 	"customKeycodes": [
-		{"name": "2.4G",     "title": "Set to 2.4G working mode",                "shortName": "MD_24G"},
-		{"name": "BLE1",     "title": "Set to Bluetooth Channel 1 working mode", "shortName": "MD_BLE1"},
-		{"name": "BLE2",     "title": "Set to Bluetooth Channel 2 working mode", "shortName": "MD_BLE2"},
-		{"name": "BLE3",     "title": "Set to Bluetooth Channel 3 working mode", "shortName": "MD_BLE3"},
-		{"name": "USB",	     "title": "Set to USB working mode",                 "shortName": "MD_USB"},
-		{"name": "BAT",      "title": "Querying Battery Status",                 "shortName": "QK_BAT"},
-		{"name": "WLO",      "title": "Lock WIN",                                "shortName": "QK_WLO"},
-		{"name": "SIX_N",    "title": "Full-key six-key switch",                 "shortName": "SIX_N"},
-		{"name": "CHAG_K",   "title": "Toggle F and number",                     "shortName": "CHAG_K"},
-		{"name": "KbPrSlp",  "title": "Keyboard primary sleep",                  "shortName": "KbPrSlp" },
-		{"name": "KbdSecS",  "title": "Keyboard secondary sleep",                "shortName": "KbdSecS" },
-        {"name": "QK_DEB",   "title": "Number of times that the key shakes off", "shortName": "QK_DEB"},
-		{"name": "LG_TOG",   "title": "Toggle logo lighting on or off",          "shortName": "LOGO_TOG"},
-		{"name": "LG_MO",    "title": "Cycle through modes",                     "shortName": "LOGO_MOD"},
-		{"name": "LG_RM",    "title": "Cycle through modes in reverse",          "shortName": "LOGO_RMOD"},
-		{"name": "LG_HUI",   "title": "logo Increase hue",                       "shortName": "LG_HUI"},
-		{"name": "LG_HUD",   "title": "logo Decrease hue",                       "shortName": "LG_HUD"},
-		{"name": "LG_SAI",   "title": "logo Increase saturation",                "shortName": "LG_SAI"},
-		{"name": "LG_SAD",   "title": "logo Decrease saturation",                "shortName": "LG_SAD"},
-		{"name": "LG_VAI",   "title": "logo Increase value (brightness)",        "shortName": "LG_VAI"},
-		{"name": "LG_VAD",   "title": "logo Decrease value (brightness)",        "shortName": "LG_VAD"},
-		{"name": "LG_SPI",   "title": "logo Increase effect speed",              "shortName": "LG_SPI"},
-		{"name": "LG_SPD",   "title": "logo Decrease effect speed",              "shortName": "LG_SPD"},
-		{"name": "DB_TOGG",  "title": "Toggle debug mode",                       "shortName": "DB_TOGG"}
+		{"name": "2.4G",     "title": "Switch to 2.4G (hold 3s to pair)",        "shortName": "MD_24G"},
+		{"name": "BLE1",     "title": "Switch to BLE1 (hold 3s to pair)",        "shortName": "MD_BLE1"},
+		{"name": "BLE2",     "title": "Switch to BLE2 (hold 3s to pair)",        "shortName": "MD_BLE2"},
+		{"name": "BLE3",     "title": "Switch to BLE3 (hold 3s to pair)",        "shortName": "MD_BLE3"},
+		{"name": "USB",      "title": "Set to USB working mode",                 "shortName": "MD_USB"},
+		{"name": "BAT",      "title": "Show battery status",                     "shortName": "QK_BAT"},
+		{"name": "WLO",      "title": "Toggle Windows key lock",                 "shortName": "QK_WLO"},
+		{"name": "SIX_N",    "title": "Toggle 6KRO/NKRO",                        "shortName": "SIX_N"},
+		{"name": "TEST",     "title": "Cycle LED test colors",                   "shortName": "TEST_CL"},
+		{"name": "Reserved 9","title": "Reserved",                               "shortName": "RSVD9"},
+		{"name": "Reserved 10","title": "Reserved",                              "shortName": "RSVD10"},
+		{"name": "Reserved 11","title": "Reserved",                              "shortName": "RSVD11"},
+		{"name": "Reserved 12","title": "Reserved",                              "shortName": "RSVD12"},
+		{"name": "Debug",    "title": "Toggle debug mode",                       "shortName": "DBG_SW"},
+		{"name": "Win/Mac",  "title": "Toggle Windows/Mac mode",                 "shortName": "MW_CH"},
+		{"name": "Logo On",  "title": "Toggle logo lighting",                    "shortName": "LG_TOG"},
+		{"name": "Logo +",   "title": "Next logo effect",                        "shortName": "LG_MOD"},
+		{"name": "Logo -",   "title": "Previous logo effect",                    "shortName": "LG_RMOD"},
+		{"name": "Logo Hue+","title": "Increase logo hue",                       "shortName": "LG_HUI"},
+		{"name": "Logo Hue-","title": "Decrease logo hue",                       "shortName": "LG_HUD"},
+		{"name": "Logo Sat+","title": "Increase logo saturation",                "shortName": "LG_SAI"},
+		{"name": "Logo Sat-","title": "Decrease logo saturation",                "shortName": "LG_SAD"},
+		{"name": "Logo Val+","title": "Increase logo brightness",                "shortName": "LG_VAI"},
+		{"name": "Logo Val-","title": "Decrease logo brightness",                "shortName": "LG_VAD"},
+		{"name": "Logo Spd+","title": "Increase logo effect speed",              "shortName": "LG_SPI"},
+		{"name": "Logo Spd-","title": "Decrease logo effect speed",              "shortName": "LG_SPD"},
+		{"name": "Side On",  "title": "Toggle underglow",                        "shortName": "SI_TOG"},
+		{"name": "Side +",   "title": "Next underglow effect",                   "shortName": "SI_MOD"},
+		{"name": "Side -",   "title": "Previous underglow effect",               "shortName": "SI_RMOD"},
+		{"name": "Side Hue+","title": "Increase underglow hue",                  "shortName": "SI_HUI"},
+		{"name": "Side Hue-","title": "Decrease underglow hue",                  "shortName": "SI_HUD"},
+		{"name": "Side Sat+","title": "Increase underglow saturation",           "shortName": "SI_SAI"},
+		{"name": "Side Sat-","title": "Decrease underglow saturation",           "shortName": "SI_SAD"},
+		{"name": "Side Val+","title": "Increase underglow brightness",           "shortName": "SI_VAI"},
+		{"name": "Side Val-","title": "Decrease underglow brightness",           "shortName": "SI_VAD"},
+		{"name": "Side Spd+","title": "Increase underglow effect speed",         "shortName": "SI_SPI"},
+		{"name": "Side Spd-","title": "Decrease underglow effect speed",         "shortName": "SI_SPD"},
+		{"name": "All RGB",  "title": "Toggle all lighting zones",               "shortName": "RGB_RTOG"}
 	],
 	"matrix": { "rows": 6, "cols": 16 },
 	"layouts": {

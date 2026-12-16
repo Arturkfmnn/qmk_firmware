@@ -20,6 +20,10 @@
 
 #if LOGO_LED_ENABLE
 
+#ifdef LOGO_LED_INDEX_MAP
+static const uint8_t logo_led_indices[LOGO_LED_COUNT] = LOGO_LED_INDEX_MAP;
+#endif
+
 static led_zone_t logo_zone = {
     .on_off       = &Keyboard_Info.Logo_On_Off,
     .mode         = &Keyboard_Info.Logo_Mode,
@@ -29,6 +33,9 @@ static led_zone_t logo_zone = {
     .speed        = &Keyboard_Info.Logo_Speed,
     .led_start    = LED_LOGO_INDEX,
     .led_count    = LOGO_LED_COUNT,
+#ifdef LOGO_LED_INDEX_MAP
+    .led_indices  = logo_led_indices,
+#endif
     .via_channel  = 2,
     .keycode_base = LOGO_TOG,
 };

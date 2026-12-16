@@ -2,7 +2,7 @@
     "name": "Epomaker Galaxy68",
     "vendorId": "0x36B0",
     "productId": "0x306A",
-    "keycodes": ["qmk_lighting"],
+    "keycodes": ["qmk_rgb_matrix_keycodes"],
     "menus": [
         {
             "label": "Lighting",
@@ -11,38 +11,41 @@
                     "label": "Logo",
                     "content": [
                         {
-                            "showIf": "{id_qmk_rgblight_effect} != 0",
+                            "showIf": "{id_logo_effect} != 0",
                             "label": "Brightness",
                             "type": "range",
-                            "options": [0, 180],
-                            "content": ["id_qmk_rgblight_brightness", 2, 1]
+                            "options": [0, 255],
+                            "content": ["id_logo_brightness", 0, 1]
                         },
                         {
                             "label": "Effect",
                             "type": "dropdown",
-                            "content": ["id_qmk_rgblight_effect", 2, 2],
+                            "content": ["id_logo_effect", 0, 2],
                             "options": [
-                                ["none", 0],
-                                ["wave", 1],
-                                ["fixed wave", 2],
-                                ["spectrum", 3],
-                                ["breathe", 4],
-                                ["light", 5],
-                                ["shutdown", 6]
+                                ["Off", 0],
+                                ["Wave", 1],
+                                ["Wave 1", 2],
+                                ["Wave 2", 3],
+                                ["Fixed Wave", 4],
+                                ["Wave RGB", 5],
+                                ["Spectrum", 6],
+                                ["Breathe", 7],
+                                ["Breathe RGB", 8],
+                                ["Light", 9]
                             ]
                         },
                         {
-                            "showIf": "{id_qmk_rgblight_effect} != 0",
+                            "showIf": "{id_logo_effect} != 0",
                             "label": "Effect Speed",
                             "type": "range",
                             "options": [0, 4],
-                            "content": ["id_qmk_rgblight_effect_speed", 2, 3]
+                            "content": ["id_logo_effect_speed", 0, 3]
                         },
                         {
-                            "showIf": "{id_qmk_rgblight_effect} != 0 && {id_qmk_rgblight_effect} != 1 && {id_qmk_rgblight_effect} != 3 && {id_qmk_rgblight_effect} != 6",
+                            "showIf": "{id_logo_effect} != 0 && {id_logo_effect} != 5 && {id_logo_effect} != 6 && {id_logo_effect} != 8",
                             "label": "Color",
                             "type": "color",
-                            "content": ["id_qmk_rgblight_color", 2, 4]
+                            "content": ["id_logo_color", 0, 4]
                         }
                     ]
                 },
@@ -54,7 +57,7 @@
                             "showIf": "{id_qmk_rgb_matrix_effect} != 0",
                             "label": "Brightness",
                             "type": "range",
-                            "options": [0, 180],
+                            "options": [0, 255],
                             "content": ["id_qmk_rgb_matrix_brightness", 3, 1]
                         },
                         {
@@ -123,7 +126,7 @@
                             "content": ["id_qmk_rgb_matrix_effect_speed", 3, 3]
                         },
                         {
-                            "showIf": "{id_qmk_rgb_matrix_effect} != 0 && {id_qmk_rgb_matrix_effect} != 24 && {id_qmk_rgb_matrix_effect} != 28 && {id_qmk_rgb_matrix_effect} != 29 && {id_qmk_rgb_matrix_effect} != 32",
+                            "showIf": "{id_qmk_rgb_matrix_effect} != 0 && {id_qmk_rgb_matrix_effect} != 24 && {id_qmk_rgb_matrix_effect} != 28 && {id_qmk_rgb_matrix_effect} != 29 && {id_qmk_rgb_matrix_effect} != 33",
                             "label": "Color",
                             "type": "color",
                             "content": ["id_qmk_rgb_matrix_color", 3, 4]
@@ -132,41 +135,44 @@
                 },
 
                 {
-                    "label": "Sidelights",
+                    "label": "Underglow",
                     "content": [
                         {
-                            "showIf": "{id_qmk_audio_effect} != 0",
+                            "showIf": "{id_side_effect} != 0",
                             "label": "Brightness",
                             "type": "range",
-                            "options": [0, 180],
-                            "content": ["id_qmk_audio_brightness", 4, 1]
+                            "options": [0, 255],
+                            "content": ["id_side_brightness", 0, 5]
                         },
                         {
                             "label": "Effect",
                             "type": "dropdown",
-                            "content": ["id_qmk_audio_effect", 4, 2],
+                            "content": ["id_side_effect", 0, 6],
                             "options": [
-                                ["none", 0],
-                                ["wave", 1],
-                                ["fixed wave", 2],
-                                ["spectrum", 3],
-                                ["breathe", 4],
-                                ["light", 5],
-                                ["shutdown", 6]
+                                ["Off", 0],
+                                ["Wave", 1],
+                                ["Wave 1", 2],
+                                ["Wave 2", 3],
+                                ["Fixed Wave", 4],
+                                ["Wave RGB", 5],
+                                ["Spectrum", 6],
+                                ["Breathe", 7],
+                                ["Breathe RGB", 8],
+                                ["Light", 9]
                             ]
                         },
                         {
-                            "showIf": "{id_qmk_audio_effect} != 0",
+                            "showIf": "{id_side_effect} != 0",
                             "label": "Effect Speed",
                             "type": "range",
                             "options": [0, 4],
-                            "content": ["id_qmk_audio_effect_speed", 4, 3]
+                            "content": ["id_side_effect_speed", 0, 7]
                         },
                         {
-                            "showIf": "{id_qmk_audio_effect} != 0 && {id_qmk_audio_effect} != 1 && {id_qmk_audio_effect} != 3 && {id_qmk_audio_effect} != 6",
+                            "showIf": "{id_side_effect} != 0 && {id_side_effect} != 5 && {id_side_effect} != 6 && {id_side_effect} != 8",
                             "label": "Color",
                             "type": "color",
-                            "content": ["id_qmk_audio_color", 4, 4]
+                            "content": ["id_side_color", 0, 8]
                         }
                     ]
                 }
@@ -176,22 +182,22 @@
     "customKeycodes": [
         {
             "name": "2.4G",
-            "title": "Set to 2.4G working mode",
+            "title": "Switch to 2.4G (hold 3s to pair)",
             "shortName": "MD_24G"
         },
         {
             "name": "BLE1",
-            "title": "Set to Bluetooth Channel 1 working mode",
+            "title": "Switch to BLE1 (hold 3s to pair)",
             "shortName": "MD_BLE1"
         },
         {
             "name": "BLE2",
-            "title": "Set to Bluetooth Channel 2 working mode",
+            "title": "Switch to BLE2 (hold 3s to pair)",
             "shortName": "MD_BLE2"
         },
         {
             "name": "BLE3",
-            "title": "Set to Bluetooth Channel 3 working mode",
+            "title": "Switch to BLE3 (hold 3s to pair)",
             "shortName": "MD_BLE3"
         },
         {
@@ -211,14 +217,39 @@
             "shortName": "SIX_N"
         },
         {
-            "name": "CHAG_K",
-            "title": "Toggle F and number",
-            "shortName": "CHAG_K"
+            "name": "TEST",
+            "title": "Cycle LED test colors",
+            "shortName": "TEST_CL"
         },
         {
-            "name": "QK_DEB",
-            "title": "Number of times that the key shakes off",
-            "shortName": "QK_DEB"
+            "name": "Reserved 9",
+            "title": "Reserved",
+            "shortName": "RSVD9"
+        },
+        {
+            "name": "Reserved 10",
+            "title": "Reserved",
+            "shortName": "RSVD10"
+        },
+        {
+            "name": "Reserved 11",
+            "title": "Reserved",
+            "shortName": "RSVD11"
+        },
+        {
+            "name": "Reserved 12",
+            "title": "Reserved",
+            "shortName": "RSVD12"
+        },
+        {
+            "name": "Debug",
+            "title": "Toggle debug mode",
+            "shortName": "DBG_SW"
+        },
+        {
+            "name": "Win/Mac",
+            "title": "Toggle Windows/Mac mode",
+            "shortName": "MW_CH"
         },
         {
             "name": "LG_TOG",
@@ -329,6 +360,11 @@
             "name": "SI_SPD",
             "title": "side Decrease effect speed",
             "shortName": "SI_SPD"
+        },
+        {
+            "name": "All RGB",
+            "title": "Toggle all lighting zones",
+            "shortName": "RGB_RTOG"
         }
     ],
     "matrix": { "rows": 6, "cols": 16 },

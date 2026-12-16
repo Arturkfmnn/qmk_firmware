@@ -105,10 +105,11 @@ Each keyboard **must** define these LED indices in `config.h`:
 
 ### Logo LED Configuration (when `LOGO_LED_ENABLE = 1`)
 
-| Define           | Default | Description                   |
-| ---------------- | ------- | ----------------------------- |
-| `LED_LOGO_INDEX` | `0`     | First LED index for Logo LEDs |
-| `LOGO_LED_COUNT` | `1`     | Number of Logo LEDs           |
+| Define               | Default | Description                                                                    |
+| -------------------- | ------- | ------------------------------------------------------------------------------ |
+| `LED_LOGO_INDEX`     | `0`     | First LED index for Logo LEDs                                                   |
+| `LOGO_LED_COUNT`     | `1`     | Number of Logo LEDs                                                            |
+| `LOGO_LED_INDEX_MAP` | unset   | Optional initializer of explicit indices for a non-contiguous Logo LED zone    |
 
 ---
 

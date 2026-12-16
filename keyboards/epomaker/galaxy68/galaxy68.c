@@ -105,19 +105,24 @@ bool process_record_kb(uint16_t keycode, keyrecord_t *record) {
         return false;
     }
 #if LOGO_LED_ENABLE
-    // Process logo LED keycodes - returns true if handled
     process_logo_led_keycodes(keycode, record);
+#endif
+#if SIDE_LED_ENABLE
+    process_side_led_keycodes(keycode, record);
 #endif
     return kb_process_record_common(keycode, record);
 }
 
-#if defined(VIA_ENABLE) && defined(LOGO_LED_ENABLE)
-// VIA custom channel IDs for Logo LED
-enum via_logo_led_value {
+#if defined(VIA_ENABLE) && LOGO_LED_ENABLE && SIDE_LED_ENABLE
+enum via_lighting_value {
     id_logo_brightness   = 1,
     id_logo_effect       = 2,
     id_logo_effect_speed = 3,
     id_logo_color        = 4,
+    id_side_brightness   = 5,
+    id_side_effect       = 6,
+    id_side_effect_speed = 7,
+    id_side_color        = 8,
 };
 
 void via_custom_value_command_kb(uint8_t *data, uint8_t length) {
@@ -126,47 +131,91 @@ void via_custom_value_command_kb(uint8_t *data, uint8_t length) {
     uint8_t *value_id   = &(data[2]);
     uint8_t *value_data = &(data[3]);
 
-    // Only handle channel 1 (Logo LED), let other channels pass through
-    if (*channel_id != 1) {
+    if (*channel_id != id_custom_channel) {
+        *command_id = id_unhandled;
         return;
     }
 
-    if (*command_id == id_custom_set_value) {
-        switch (*value_id) {
-            case id_logo_brightness:
-                Keyboard_Info.Logo_Brightness = value_data[0];
-                Save_Flash_Set();
-                break;
-            case id_logo_effect:
-                Keyboard_Info.Logo_Mode = value_data[0];
-                Save_Flash_Set();
-                break;
-            case id_logo_effect_speed:
-                Keyboard_Info.Logo_Speed = value_data[0];
-                Save_Flash_Set();
-                break;
-            case id_logo_color:
-                Keyboard_Info.Logo_Hue        = value_data[0];
-                Keyboard_Info.Logo_Saturation = value_data[1];
-                Save_Flash_Set();
-                break;
-        }
-    } else if (*command_id == id_custom_get_value) {
-        switch (*value_id) {
-            case id_logo_brightness:
-                value_data[0] = Keyboard_Info.Logo_Brightness;
-                break;
-            case id_logo_effect:
-                value_data[0] = Keyboard_Info.Logo_Mode;
-                break;
-            case id_logo_effect_speed:
-                value_data[0] = Keyboard_Info.Logo_Speed;
-                break;
-            case id_logo_color:
-                value_data[0] = Keyboard_Info.Logo_Hue;
-                value_data[1] = Keyboard_Info.Logo_Saturation;
-                break;
-        }
+    switch (*command_id) {
+        case id_custom_set_value:
+            switch (*value_id) {
+                case id_logo_brightness:
+                    Keyboard_Info.Logo_Brightness = value_data[0];
+                    break;
+                case id_logo_effect:
+                    Keyboard_Info.Logo_On_Off = value_data[0] > 0;
+                    if (Keyboard_Info.Logo_On_Off) {
+                        Keyboard_Info.Logo_Mode = value_data[0];
+                    }
+                    break;
+                case id_logo_effect_speed:
+                    Keyboard_Info.Logo_Speed = value_data[0];
+                    break;
+                case id_logo_color:
+                    Keyboard_Info.Logo_Hue        = value_data[0];
+                    Keyboard_Info.Logo_Saturation = value_data[1];
+                    break;
+                case id_side_brightness:
+                    Keyboard_Info.Side_Brightness = value_data[0];
+                    break;
+                case id_side_effect:
+                    Keyboard_Info.Side_On_Off = value_data[0] > 0;
+                    if (Keyboard_Info.Side_On_Off) {
+                        Keyboard_Info.Side_Mode = value_data[0];
+                    }
+                    break;
+                case id_side_effect_speed:
+                    Keyboard_Info.Side_Speed = value_data[0];
+                    break;
+                case id_side_color:
+                    Keyboard_Info.Side_Hue        = value_data[0];
+                    Keyboard_Info.Side_Saturation = value_data[1];
+                    break;
+                default:
+                    *command_id = id_unhandled;
+                    return;
+            }
+            Save_Flash_Set();
+            break;
+        case id_custom_get_value:
+            switch (*value_id) {
+                case id_logo_brightness:
+                    value_data[0] = Keyboard_Info.Logo_Brightness;
+                    break;
+                case id_logo_effect:
+                    value_data[0] = Keyboard_Info.Logo_On_Off ? Keyboard_Info.Logo_Mode : 0;
+                    break;
+                case id_logo_effect_speed:
+                    value_data[0] = Keyboard_Info.Logo_Speed;
+                    break;
+                case id_logo_color:
+                    value_data[0] = Keyboard_Info.Logo_Hue;
+                    value_data[1] = Keyboard_Info.Logo_Saturation;
+                    break;
+                case id_side_brightness:
+                    value_data[0] = Keyboard_Info.Side_Brightness;
+                    break;
+                case id_side_effect:
+                    value_data[0] = Keyboard_Info.Side_On_Off ? Keyboard_Info.Side_Mode : 0;
+                    break;
+                case id_side_effect_speed:
+                    value_data[0] = Keyboard_Info.Side_Speed;
+                    break;
+                case id_side_color:
+                    value_data[0] = Keyboard_Info.Side_Hue;
+                    value_data[1] = Keyboard_Info.Side_Saturation;
+                    break;
+                default:
+                    *command_id = id_unhandled;
+                    return;
+            }
+            break;
+        case id_custom_save:
+            Save_Flash_Set();
+            break;
+        default:
+            *command_id = id_unhandled;
+            break;
     }
 }
 #endif

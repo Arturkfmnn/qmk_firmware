@@ -42,7 +42,6 @@
         "nkro": true,
         "mousekey": true,
         "consolekey": true,
-        "command": false,
         "rgb_matrix": true
     },
     "encoder": {
